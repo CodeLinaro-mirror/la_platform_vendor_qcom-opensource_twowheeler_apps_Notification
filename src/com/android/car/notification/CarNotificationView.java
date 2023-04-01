@@ -1,3 +1,10 @@
+/*
+ * Changes from Qualcomm Innovation Center are provided under the following license:
+ *
+ * Copyright (c) 2023 Qualcomm Innovation Center, Inc. All rights reserved.
+ * SPDX-License-Identifier: BSD-3-Clause-Clear
+ */
+
 package com.android.car.notification;
 
 import android.animation.Animator;
@@ -6,8 +13,8 @@ import android.animation.AnimatorListenerAdapter;
 import android.animation.AnimatorSet;
 import android.animation.ObjectAnimator;
 import android.app.ActivityManager;
-import android.car.drivingstate.CarUxRestrictions;
-import android.car.drivingstate.CarUxRestrictionsManager;
+import codelinaro.bike.drivingstate.BikeUxRestrictions;
+import codelinaro.bike.drivingstate.BikeUxRestrictionsManager;
 import android.content.Context;
 import android.content.Intent;
 import android.graphics.Rect;
@@ -29,7 +36,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.recyclerview.widget.RecyclerView.OnScrollListener;
 
-import com.android.car.uxr.UxrContentLimiterImpl;
+// import com.android.car.uxr.UxrContentLimiterImpl;
 import com.android.internal.annotations.VisibleForTesting;
 import com.android.internal.statusbar.IStatusBarService;
 
@@ -47,7 +54,7 @@ import java.util.TreeMap;
  * activity where one would normally attach RecyclerViews
  */
 public class CarNotificationView extends ConstraintLayout
-        implements CarUxRestrictionsManager.OnUxRestrictionsChangedListener {
+        implements BikeUxRestrictionsManager.OnUxRestrictionsChangedListener {
     public static final boolean DEBUG = Build.IS_DEBUGGABLE;
     public static final String TAG = "CarNotificationView";
 
@@ -58,7 +65,7 @@ public class CarNotificationView extends ConstraintLayout
     private NotificationDataManager mNotificationDataManager;
     private boolean mIsClearAllActive = false;
     private List<NotificationGroup> mNotifications;
-    private UxrContentLimiterImpl mUxrContentLimiter;
+    // private UxrContentLimiterImpl mUxrContentLimiter;
     private KeyEventHandler mKeyEventHandler;
     private RecyclerView mListView;
     private Button mManageButton;
@@ -90,9 +97,11 @@ public class CarNotificationView extends ConstraintLayout
                 false, this::startClearAllNotifications);
         mListView.setAdapter(mAdapter);
 
+        /* TwoWheeler: Disable UxrRestriction
         mUxrContentLimiter = new UxrContentLimiterImpl(mContext, R.xml.uxr_config);
         mUxrContentLimiter.setAdapter(mAdapter);
         mUxrContentLimiter.start();
+        */
 
         mListView.addOnItemTouchListener(new CarNotificationItemTouchListener(mContext, mAdapter));
 
@@ -210,7 +219,7 @@ public class CarNotificationView extends ConstraintLayout
     }
 
     @Override
-    public void onUxRestrictionsChanged(CarUxRestrictions restrictionInfo) {
+    public void onUxRestrictionsChanged(BikeUxRestrictions restrictionInfo) {
         mAdapter.setCarUxRestrictions(restrictionInfo);
     }
 

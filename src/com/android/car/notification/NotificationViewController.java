@@ -1,6 +1,13 @@
+/*
+ * Changes from Qualcomm Innovation Center are provided under the following license:
+ *
+ * Copyright (c) 2023 Qualcomm Innovation Center, Inc. All rights reserved.
+ * SPDX-License-Identifier: BSD-3-Clause-Clear
+ */
+
 package com.android.car.notification;
 
-import android.car.drivingstate.CarUxRestrictions;
+import codelinaro.bike.drivingstate.BikeUxRestrictions;
 import android.os.Build;
 import android.os.Handler;
 import android.os.Message;
@@ -66,7 +73,7 @@ public class NotificationViewController {
         mCarNotificationListener.setHandler(mNotificationUpdateHandler);
         mUxResitrictionListener.setCarNotificationView(mCarNotificationView);
         try {
-            CarUxRestrictions currentRestrictions =
+            BikeUxRestrictions currentRestrictions =
                     mUxResitrictionListener.getCurrentCarUxRestrictions();
             mCarNotificationView.onUxRestrictionsChanged(currentRestrictions);
         } catch (RuntimeException e) {

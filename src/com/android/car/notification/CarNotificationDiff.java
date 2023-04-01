@@ -13,6 +13,12 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+/*
+ * Changes from Qualcomm Innovation Center are provided under the following license:
+ *
+ * Copyright (c) 2023 Qualcomm Innovation Center, Inc. All rights reserved.
+ * SPDX-License-Identifier: BSD-3-Clause-Clear
+ */
 package com.android.car.notification;
 
 import android.app.Notification;
@@ -22,7 +28,7 @@ import android.os.Bundle;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.DiffUtil;
 
-import com.android.car.ui.recyclerview.ContentLimitingAdapter;
+import org.codelinaro.bike.ui.recyclerview.ContentLimitingAdapter;
 
 import java.util.List;
 import java.util.Objects;

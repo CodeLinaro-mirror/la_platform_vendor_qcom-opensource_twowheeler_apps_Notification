@@ -13,14 +13,20 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+/*
+ * Changes from Qualcomm Innovation Center are provided under the following license:
+ *
+ * Copyright (c) 2023 Qualcomm Innovation Center, Inc. All rights reserved.
+ * SPDX-License-Identifier: BSD-3-Clause-Clear
+ */
 package com.android.car.notification.template;
 
 import static android.app.Notification.EXTRA_SUBSTITUTE_APP_NAME;
 
 import android.annotation.Nullable;
 import android.app.Notification;
-import android.car.drivingstate.CarUxRestrictions;
-import android.car.drivingstate.CarUxRestrictionsManager;
+import codelinaro.bike.drivingstate.BikeUxRestrictions;
+import codelinaro.bike.drivingstate.BikeUxRestrictionsManager;
 import android.content.Context;
 import android.content.pm.PackageManager;
 import android.graphics.Canvas;
@@ -53,7 +59,7 @@ import java.util.List;
  * ViewHolder that binds a list of notifications as a grouped notification.
  */
 public class GroupNotificationViewHolder extends CarNotificationBaseViewHolder
-        implements CarUxRestrictionsManager.OnUxRestrictionsChangedListener {
+        implements BikeUxRestrictionsManager.OnUxRestrictionsChangedListener {
     private static final String TAG = "GroupNotificationViewHolder";
 
     private final Context mContext;
@@ -387,7 +393,7 @@ public class GroupNotificationViewHolder extends CarNotificationBaseViewHolder
     }
 
     @Override
-    public void onUxRestrictionsChanged(CarUxRestrictions restrictionInfo) {
+    public void onUxRestrictionsChanged(BikeUxRestrictions restrictionInfo) {
         mAdapter.setCarUxRestrictions(mAdapter.getCarUxRestrictions());
     }
 

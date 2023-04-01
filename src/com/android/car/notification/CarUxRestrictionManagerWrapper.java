@@ -13,21 +13,27 @@
  * See the License for the specific language governing permissions and
  * limitations under the License
  */
+/*
+ * Changes from Qualcomm Innovation Center are provided under the following license:
+ *
+ * Copyright (c) 2023 Qualcomm Innovation Center, Inc. All rights reserved.
+ * SPDX-License-Identifier: BSD-3-Clause-Clear
+ */
 
 package com.android.car.notification;
 
-import android.car.drivingstate.CarUxRestrictions;
-import android.car.drivingstate.CarUxRestrictionsManager;
-import android.car.drivingstate.CarUxRestrictionsManager.OnUxRestrictionsChangedListener;
+import codelinaro.bike.drivingstate.BikeUxRestrictions;
+import codelinaro.bike.drivingstate.BikeUxRestrictionsManager;
+import codelinaro.bike.drivingstate.BikeUxRestrictionsManager.OnUxRestrictionsChangedListener;
 import android.util.Log;
 
 /**
  * Used as a proxy and delegator of Ux Restriction state changes to the
- * {@link CarUxRestrictionsManager} due to the fact that {@link CarUxRestrictionsManager} can only
+ * {@link BikeUxRestrictionsManager} due to the fact that {@link BikeUxRestrictionsManager} can only
  * have one registered listener.
  * <p>
  * This was written not to be a general solution as that responsibility should be in an future api
- * change of the {@link CarUxRestrictionsManager}.
+ * change of the {@link BikeUxRestrictionsManager}.
  * This class uses setter inject due to the current nature of the asynchronous depenancy creation
  * when using the Car api
  */
@@ -36,7 +42,7 @@ public class CarUxRestrictionManagerWrapper implements OnUxRestrictionsChangedLi
 
     private CarNotificationView mCarNotificationView;
     private CarHeadsUpNotificationManager mCarHeadsUpNotificationManager;
-    private CarUxRestrictionsManager mCarUxRestrictionsManager;
+    private BikeUxRestrictionsManager mCarUxRestrictionsManager;
 
     /**
      * Forwards state change to {@link CarHeadsUpNotificationManager} and
@@ -45,9 +51,9 @@ public class CarUxRestrictionManagerWrapper implements OnUxRestrictionsChangedLi
      * @param restrictionInfo The latest restiction state
      */
     @Override
-    public void onUxRestrictionsChanged(CarUxRestrictions restrictionInfo) {
+    public void onUxRestrictionsChanged(BikeUxRestrictions restrictionInfo) {
         // This is done in this manner (and not a list) to give the next person pause
-        // and check if the implementation of CarUxRestrictionsManager has been updated to handle
+        // and check if the implementation of BikeUxRestrictionsManager has been updated to handle
         // multiple listeners and delete this class if so.
         if (mCarHeadsUpNotificationManager != null) {
             mCarHeadsUpNotificationManager.onUxRestrictionsChanged(restrictionInfo);
@@ -78,13 +84,13 @@ public class CarUxRestrictionManagerWrapper implements OnUxRestrictionsChangedLi
     }
 
     /**
-     * Set the {@link CarUxRestrictionsManager} that will be used as the source of data. The
+     * Set the {@link BikeUxRestrictionsManager} that will be used as the source of data. The
      * setter self registers as a listener as it's expected to be called from a connection listener
      * when a connection to the car api is established.
      *
-     * @param carUxRestrictionsManager The CarUxRestrictionsManager to proxy to
+     * @param carUxRestrictionsManager The BikeUxRestrictionsManager to proxy to
      */
-    public void setCarUxRestrictionsManager(CarUxRestrictionsManager carUxRestrictionsManager) {
+    public void setCarUxRestrictionsManager(BikeUxRestrictionsManager carUxRestrictionsManager) {
         mCarUxRestrictionsManager = carUxRestrictionsManager;
         try {
             mCarUxRestrictionsManager.registerListener(this);
@@ -94,12 +100,12 @@ public class CarUxRestrictionManagerWrapper implements OnUxRestrictionsChangedLi
     }
 
     /**
-     * Proxy to the same call on CarUxRestrictionsManager
+     * Proxy to the same call on BikeUxRestrictionsManager
      *
-     * @return CarUxRestrictions The current restictions
+     * @return BikeUxRestrictions The current restictions
      * @throws RuntimeException Thrown if the Car service is unavailable
      */
-    public CarUxRestrictions getCurrentCarUxRestrictions() throws RuntimeException {
+    public BikeUxRestrictions getCurrentCarUxRestrictions() throws RuntimeException {
         if (mCarUxRestrictionsManager == null) {
             throw new RuntimeException();
         }

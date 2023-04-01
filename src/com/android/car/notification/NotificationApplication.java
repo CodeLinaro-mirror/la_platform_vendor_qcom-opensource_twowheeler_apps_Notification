@@ -13,12 +13,18 @@
  * See the License for the specific language governing permissions and
  * limitations under the License
  */
+/*
+ * Changes from Qualcomm Innovation Center are provided under the following license:
+ *
+ * Copyright (c) 2023 Qualcomm Innovation Center, Inc. All rights reserved.
+ * SPDX-License-Identifier: BSD-3-Clause-Clear
+ */
 
 package com.android.car.notification;
 
 import android.app.Application;
-import android.car.Car;
-import android.car.drivingstate.CarUxRestrictionsManager;
+import codelinaro.bike.Bike;
+import codelinaro.bike.drivingstate.BikeUxRestrictionsManager;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.ServiceConnection;
@@ -34,7 +40,7 @@ import com.android.internal.statusbar.IStatusBarService;
  */
 public class NotificationApplication extends Application {
     private static final String TAG = "NotificationApplication";
-    private Car mCar;
+    private Bike mCar;
     private NotificationClickHandlerFactory mClickHandlerFactory;
 
     private CarUxRestrictionManagerWrapper mCarUxRestrictionManagerWrapper =
@@ -45,9 +51,9 @@ public class NotificationApplication extends Application {
         public void onServiceConnected(ComponentName name, IBinder service) {
             Log.d(TAG, "onServiceConnected");
             try {
-                CarUxRestrictionsManager carUxRestrictionsManager =
-                        (CarUxRestrictionsManager)
-                                mCar.getCarManager(Car.CAR_UX_RESTRICTION_SERVICE);
+                BikeUxRestrictionsManager carUxRestrictionsManager =
+                        (BikeUxRestrictionsManager)
+                                mCar.getCarManager(Bike.CAR_UX_RESTRICTION_SERVICE);
                 mCarUxRestrictionManagerWrapper
                         .setCarUxRestrictionsManager(carUxRestrictionsManager);
                 PreprocessingManager preprocessingManager = PreprocessingManager.getInstance(
@@ -75,7 +81,7 @@ public class NotificationApplication extends Application {
     @Override
     public void onCreate() {
         super.onCreate();
-        mCar = Car.createCar(this, mCarConnectionListener);
+        mCar = Bike.createBike(this, mCarConnectionListener);
         mCar.connect();
         mClickHandlerFactory = new NotificationClickHandlerFactory(
                 IStatusBarService.Stub.asInterface(

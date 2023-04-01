@@ -13,11 +13,17 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+/*
+ * Changes from Qualcomm Innovation Center are provided under the following license:
+ *
+ * Copyright (c) 2023 Qualcomm Innovation Center, Inc. All rights reserved.
+ * SPDX-License-Identifier: BSD-3-Clause-Clear
+ */
 package com.android.car.notification;
 
 import android.annotation.NonNull;
 import android.app.Notification;
-import android.car.drivingstate.CarUxRestrictions;
+import codelinaro.bike.drivingstate.BikeUxRestrictions;
 import android.content.Context;
 import android.os.Build;
 import android.os.Bundle;
@@ -39,7 +45,7 @@ import com.android.car.notification.template.CarNotificationRecentsViewHolder;
 import com.android.car.notification.template.GroupNotificationViewHolder;
 import com.android.car.notification.template.GroupSummaryNotificationViewHolder;
 import com.android.car.notification.template.MessageNotificationViewHolder;
-import com.android.car.ui.recyclerview.ContentLimitingAdapter;
+import org.codelinaro.bike.ui.recyclerview.ContentLimitingAdapter;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -70,7 +76,7 @@ public class CarNotificationViewAdapter extends ContentLimitingAdapter<RecyclerV
     private List<NotificationGroup> mNotifications = new ArrayList<>();
     private LinearLayoutManager mLayoutManager;
     private RecyclerView.RecycledViewPool mViewPool;
-    private CarUxRestrictions mCarUxRestrictions;
+    private BikeUxRestrictions mCarUxRestrictions;
     private NotificationClickHandlerFactory mClickHandlerFactory;
     private NotificationDataManager mNotificationDataManager;
     private boolean mIsInCall;
@@ -422,9 +428,9 @@ public class CarNotificationViewAdapter extends ContentLimitingAdapter<RecyclerV
     }
 
     /**
-     * Gets the current {@link CarUxRestrictions}.
+     * Gets the current {@link BikeUxRestrictions}.
      */
-    public CarUxRestrictions getCarUxRestrictions() {
+    public BikeUxRestrictions getCarUxRestrictions() {
         return mCarUxRestrictions;
     }
 
@@ -608,9 +614,9 @@ public class CarNotificationViewAdapter extends ContentLimitingAdapter<RecyclerV
     }
 
     /**
-     * Sets the current {@link CarUxRestrictions}.
+     * Sets the current {@link BikeUxRestrictions}.
      */
-    public void setCarUxRestrictions(CarUxRestrictions carUxRestrictions) {
+    public void setCarUxRestrictions(BikeUxRestrictions carUxRestrictions) {
         Log.d(TAG, "setCarUxRestrictions");
         mCarUxRestrictions = carUxRestrictions;
         notifyDataSetChanged();
@@ -622,7 +628,7 @@ public class CarNotificationViewAdapter extends ContentLimitingAdapter<RecyclerV
      */
     private boolean shouldRestrictMessagePreview() {
         return mCarUxRestrictions != null && (mCarUxRestrictions.getActiveRestrictions()
-                & CarUxRestrictions.UX_RESTRICTIONS_NO_TEXT_MESSAGE) != 0;
+                & BikeUxRestrictions.UX_RESTRICTIONS_NO_TEXT_MESSAGE) != 0;
     }
 
     /**

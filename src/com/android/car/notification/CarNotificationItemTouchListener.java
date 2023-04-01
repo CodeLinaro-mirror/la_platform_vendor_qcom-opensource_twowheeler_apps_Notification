@@ -13,6 +13,12 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+/*
+ * Changes from Qualcomm Innovation Center are provided under the following license:
+ *
+ * Copyright (c) 2023 Qualcomm Innovation Center, Inc. All rights reserved.
+ * SPDX-License-Identifier: BSD-3-Clause-Clear
+ */
 
 package com.android.car.notification;
 
@@ -39,7 +45,7 @@ import com.android.car.notification.template.CarNotificationHeaderViewHolder;
 import com.android.car.notification.template.CarNotificationOlderViewHolder;
 import com.android.car.notification.template.CarNotificationRecentsViewHolder;
 import com.android.car.notification.template.GroupNotificationViewHolder;
-import com.android.car.ui.recyclerview.ScrollingLimitedViewHolder;
+import org.codelinaro.bike.ui.recyclerview.ScrollingLimitedViewHolder;
 import com.android.internal.statusbar.IStatusBarService;
 import com.android.internal.statusbar.NotificationVisibility;
 

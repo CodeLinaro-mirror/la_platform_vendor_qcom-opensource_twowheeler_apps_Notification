@@ -13,12 +13,18 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+/*
+ * Changes from Qualcomm Innovation Center are provided under the following license:
+ *
+ * Copyright (c) 2023 Qualcomm Innovation Center, Inc. All rights reserved.
+ * SPDX-License-Identifier: BSD-3-Clause-Clear
+ */
 package com.android.car.notification;
 
 import android.annotation.Nullable;
 import android.app.Notification;
 import android.app.NotificationManager;
-import android.car.drivingstate.CarUxRestrictionsManager;
+import codelinaro.bike.drivingstate.BikeUxRestrictionsManager;
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
@@ -332,7 +338,7 @@ public class PreprocessingManager {
 
     /**
      * Helper method that takes a string and trims the length to the maximum character allowed
-     * by the {@link CarUxRestrictionsManager}.
+     * by the {@link BikeUxRestrictionsManager}.
      */
     @Nullable
     public CharSequence trimText(@Nullable CharSequence text) {
@@ -344,7 +350,7 @@ public class PreprocessingManager {
     }
 
     /**
-     * @return the maximum numbers of characters allowed by the {@link CarUxRestrictionsManager}
+     * @return the maximum numbers of characters allowed by the {@link BikeUxRestrictionsManager}
      */
     public int getMaximumStringLength() {
         return mMaxStringLength;

@@ -13,6 +13,12 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+/*
+ * Changes from Qualcomm Innovation Center are provided under the following license:
+ *
+ * Copyright (c) 2023 Qualcomm Innovation Center, Inc. All rights reserved.
+ * SPDX-License-Identifier: BSD-3-Clause-Clear
+ */
 package com.android.car.notification;
 
 import static android.view.ViewTreeObserver.InternalInsetsInfo;
@@ -29,8 +35,8 @@ import android.app.KeyguardManager;
 import android.app.Notification;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
-import android.car.drivingstate.CarUxRestrictions;
-import android.car.drivingstate.CarUxRestrictionsManager;
+import codelinaro.bike.drivingstate.BikeUxRestrictions;
+import codelinaro.bike.drivingstate.BikeUxRestrictionsManager;
 import android.content.Context;
 import android.os.Build;
 import android.service.notification.NotificationListenerService;
@@ -58,7 +64,7 @@ import java.util.Set;
  * Notification Manager for heads-up notifications in car.
  */
 public class CarHeadsUpNotificationManager
-        implements CarUxRestrictionsManager.OnUxRestrictionsChangedListener {
+        implements BikeUxRestrictionsManager.OnUxRestrictionsChangedListener {
 
     /**
      * Callback that will be issued after a Heads up notification state is changed.
@@ -658,10 +664,10 @@ public class CarHeadsUpNotificationManager
     }
 
     @Override
-    public void onUxRestrictionsChanged(CarUxRestrictions restrictions) {
+    public void onUxRestrictionsChanged(BikeUxRestrictions restrictions) {
         mShouldRestrictMessagePreview =
                 (restrictions.getActiveRestrictions()
-                        & CarUxRestrictions.UX_RESTRICTIONS_NO_TEXT_MESSAGE) != 0;
+                        & BikeUxRestrictions.UX_RESTRICTIONS_NO_TEXT_MESSAGE) != 0;
     }
 
     /**
