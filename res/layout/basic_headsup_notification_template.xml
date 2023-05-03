@@ -14,6 +14,12 @@
     See the License for the specific language governing permissions and
     limitations under the License.
 -->
+<!--
+    Changes from Qualcomm Innovation Center are provided under the following license:
+
+    Copyright (c) 2023 Qualcomm Innovation Center, Inc. All rights reserved.
+    SPDX-License-Identifier: BSD-3-Clause-Clear
+-->
 <com.android.car.ui.FocusArea
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -62,7 +68,7 @@
                 android:layout_marginTop="@dimen/card_body_margin_top"
                 android:layout_marginBottom="@dimen/card_body_margin_bottom"
                 app:maxLines="@integer/config_headsUpNotificationMaxBodyLines"
-                app:showBigIcon="false"
+                app:showBigIcon="true"
                 app:isHeadsUp="true"/>
 
             <com.android.car.notification.template.CarNotificationActionsView

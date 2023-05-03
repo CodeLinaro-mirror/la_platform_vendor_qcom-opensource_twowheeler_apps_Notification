@@ -14,6 +14,12 @@
     See the License for the specific language governing permissions and
     limitations under the License.
 -->
+<!--
+    Changes from Qualcomm Innovation Center are provided under the following license:
+
+    Copyright (c) 2023 Qualcomm Innovation Center, Inc. All rights reserved.
+    SPDX-License-Identifier: BSD-3-Clause-Clear
+-->
 <resources>
     <!-- Whether navigation heads-up notifications should be shown. May be set to false if there is a dedicated screen for navigation. -->
     <bool name="config_showNavigationHeadsup">true</bool>
@@ -34,7 +40,7 @@
          will also remain unused and notification header will be hidden.
          If this is false, small icon will be used to distinguish the app, large icon will be used
          in notification body and notification header will be shown.-->
-    <bool name="config_useLauncherIcon">true</bool>
+    <bool name="config_useLauncherIcon">false</bool>
     <!-- Whether to apply notification dismiss animation in the bottom up order on clear all notifications event -->
     <bool name="config_clearAllNotificationsAnimationFromBottomUp">true</bool>
     <!-- Whether to collapse notification shade panel on clear all notification animation end -->
